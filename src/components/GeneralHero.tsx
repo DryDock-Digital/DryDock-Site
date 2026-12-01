@@ -21,9 +21,9 @@ export function GeneralHero() {
               Senior engineers · React + Supabase production specialists
             </p>
             <h1 className="hero-h1 reveal">
-              Secure. User-Ready.
+              Built with Lovable, Bolt, or v0?
               <br />
-              <span className="accent">Custom Software.</span>
+              <span className="accent">We make it production-ready.</span>
             </h1>
             <p className="hero-sub reveal">
               Build a custom tool for your team, Bring your idea to life, or Shore-up what you've already made. Your premier development team is here for your success.
