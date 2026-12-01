@@ -2,7 +2,7 @@ const steps = [
   {
     n: '01',
     title: 'Book a free intro call.',
-    body: 'A quick 20-min Calendly slot. No slides, no sales pitch. We just look at your app together.',
+    body: 'A quick 20-min call, booked straight from the calendar below. No slides, no sales pitch. We just look at your app together.',
   },
   {
     n: '02',

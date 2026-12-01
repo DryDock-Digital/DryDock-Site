@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, SCANNER_URL } from '../constants'
+import { CONTACT_EMAIL, REDDIT_URL, SCANNER_URL, X_URL } from '../constants'
 import { track } from '../lib/analytics'
 import { Link } from '../lib/router'
 import { Logo } from './Logo'
@@ -17,10 +17,6 @@ export function Footer() {
               Senior engineers who take Lovable, Bolt, v0, and Cursor apps from fragile prototype
               to production-grade.
             </p>
-            <div className="badges" aria-label="Partner badges">
-              <span className="b">Lovable Expert · soon</span>
-              <span className="b">Supabase Partner · soon</span>
-            </div>
           </div>
           <div>
             <h4>Service</h4>
@@ -74,6 +70,26 @@ export function Footer() {
                 >
                   Emergency triage
                 </Link>
+              </li>
+              <li>
+                <a
+                  href={X_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => track('social_clicked', { network: 'x', location: 'footer' })}
+                >
+                  X (@DryDockDigital)
+                </a>
+              </li>
+              <li>
+                <a
+                  href={REDDIT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => track('social_clicked', { network: 'reddit', location: 'footer' })}
+                >
+                  Reddit (u/DryDockDigital)
+                </a>
               </li>
             </ul>
           </div>

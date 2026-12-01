@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.drydock.digital/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.drydock.digital/triage</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.drydock.digital/blog</loc><lastmod>2026-06-15</lastmod></url>
+  <url><loc>https://www.drydock.digital/blog/react-supabase-launch-checklist</loc><lastmod>2026-06-15</lastmod></url>
+  <url><loc>https://www.drydock.digital/blog/secure-stripe-payments-supabase</loc><lastmod>2026-06-15</lastmod></url>
+  <url><loc>https://www.drydock.digital/blog/lovable-app-works-in-preview-not-production</loc><lastmod>2026-06-15</lastmod></url>
+  <url><loc>https://www.drydock.digital/blog/vibe-coding-security-audit-7-findings</loc><lastmod>2026-06-09</lastmod></url>
+  <url><loc>https://www.drydock.digital/blog/supabase-api-key-exposed</loc><lastmod>2026-06-09</lastmod></url>
+  <url><loc>https://www.drydock.digital/blog/supabase-rls-not-working</loc><lastmod>2026-06-08</lastmod></url>
+</urlset>

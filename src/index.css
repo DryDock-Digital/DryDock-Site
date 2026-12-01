@@ -1286,6 +1286,40 @@ main div[id] {
 .why-intro .lead {
   margin-top: 20px;
 }
+.founder {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-soft);
+}
+.founder-photo {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.founder figcaption {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.founder figcaption strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
 .why-list {
   list-style: none;
   margin: 0;
@@ -1826,10 +1860,9 @@ main div[id] {
   background: var(--sea);
 }
 
-/* Calendly inline-embed card — keep the panel chrome consistent with .booking-card,
-   and give the embed container room to render. The iframe itself is themed via
-   primary_color/text_color/background_color URL params (see CalendlyEmbed.tsx). */
-.calendly-card .calendly-inline-widget {
+/* Google Calendar booking-embed card — keep the panel chrome consistent with
+   .booking-card, and give the iframe room to render (see BookingEmbed.tsx). */
+.booking-embed-card .booking-embed {
   margin-top: 16px;
   border-radius: 12px;
   overflow: hidden;
@@ -1905,23 +1938,6 @@ main div[id] {
   font-size: 14px;
   line-height: 1.6;
   color: var(--ink-3);
-}
-.footer .badges {
-  margin-top: 22px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-.footer .badges .b {
-  border: 1px solid var(--line-soft);
-  border-radius: 7px;
-  padding: 8px 11px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  white-space: nowrap;
 }
 .footer h4 {
   font-family: var(--mono);
@@ -2562,6 +2578,17 @@ main div[id] {
   font-size: clamp(16px, 1.5vw, 19px);
   line-height: 1.6;
   color: var(--ink-2);
+}
+.triage-price {
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+.triage-price strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .triage-grid {
@@ -3470,7 +3497,7 @@ html.anim .reveal.in {
   .booking-card {
     padding: 24px;
   }
-  .calendly-card .calendly-inline-widget {
+  .booking-embed-card .booking-embed {
     height: 600px;
   }
 

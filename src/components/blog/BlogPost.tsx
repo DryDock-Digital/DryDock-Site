@@ -21,7 +21,7 @@ export function BlogPost({ slug }: Props) {
     setOg('og:title', post.seoTitle)
     setOg('og:description', post.description)
     setOg('og:type', 'article')
-    setOg('og:url', `https://drydock.digital/blog/${post.slug}`)
+    setOg('og:url', `https://www.drydock.digital/blog/${post.slug}`)
     setMeta('twitter:title', post.seoTitle)
     setMeta('twitter:description', post.description)
   }, [post])

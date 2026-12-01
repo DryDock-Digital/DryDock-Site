@@ -6,10 +6,9 @@ import { useServicePath, type ServicePath } from '../lib/servicePath'
  * right half of the hero split. The left half is whichever hero the
  * selected path owns, so the rail is the control that swaps the page.
  *
- * Before a choice is made (path === null) NEITHER card is selected and the
- * general hero sits alongside — the rail is the page's opening question.
+ * Refit is selected by default (see servicePath.tsx).
  *
- * Rendered INSIDE each hero (GeneralHero, Hero, BuildHero) rather than
+ * Rendered INSIDE each hero (Hero, BuildHero) rather than
  * around them, because each hero owns its own layout.
  */
 type CardDef = {
@@ -53,8 +52,7 @@ export function PathTabs() {
   }
 
   // Vertical tablist: Up/Down are primary, Left/Right also accepted. Moves
-  // relative to the focused card, so it behaves the same whether or not a
-  // path has been chosen yet.
+  // relative to the focused card.
   function onKeyDown(e: KeyboardEvent<HTMLButtonElement>, idx: number) {
     const forward = e.key === 'ArrowDown' || e.key === 'ArrowRight'
     const back = e.key === 'ArrowUp' || e.key === 'ArrowLeft'
@@ -82,11 +80,10 @@ export function PathTabs() {
               role="tab"
               id={`tab-${c.id}`}
               aria-selected={selected}
-              // No panel exists until a path is chosen, so don't point at one.
+              // Only the selected path's panel is mounted.
               aria-controls={selected ? `panel-${c.id}` : undefined}
-              // Roving tabindex — with nothing chosen yet, the first card is
-              // the tab stop.
-              tabIndex={selected || (path === null && i === 0) ? 0 : -1}
+              // Roving tabindex: the selected card is the tab stop.
+              tabIndex={selected ? 0 : -1}
               className="path-card reveal"
               onClick={() => onSelect(c.id)}
               onKeyDown={(e) => onKeyDown(e, i)}

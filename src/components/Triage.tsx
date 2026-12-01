@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react'
-import { CONTACT_EMAIL, EMERGENCY_EMAIL, TRIAGE_FORM_ENDPOINT } from '../constants'
+import { CONTACT_EMAIL, EMERGENCY_EMAIL, TRIAGE_FORM_ENDPOINT, TRIAGE_FROM_PRICE } from '../constants'
 import { track } from '../lib/analytics'
 import { submitForm } from '../lib/submitForm'
 import { Link } from '../lib/router'
@@ -102,6 +102,10 @@ export function Triage({ onBack }: Props) {
             A senior React + Supabase engineer gets on it fast. We contain the incident, find out
             what happened, and get you to a safe, stable state. Then help you tell users the
             truth, calmly. No judgment. Just a steady hand.
+          </p>
+          <p className="triage-price">
+            Triage from <strong>{TRIAGE_FROM_PRICE}</strong> · price confirmed by email before we
+            start · nothing charged through the site
           </p>
 
           <div className="triage-grid">
