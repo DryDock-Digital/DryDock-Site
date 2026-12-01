@@ -53,8 +53,8 @@ const services: Service[] = [
     Icon: Tool,
     title: 'Keep building',
     body: 'Keep shipping features without breaking things. A fractional senior engineer reviews what you build and keeps it solid.',
-    price: 'From $1,500/mo',
-    meta: 'Monthly',
+    price: '$500/mo',
+    meta: '6-month minimum',
   },
 ]
 

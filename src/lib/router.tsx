@@ -7,8 +7,9 @@ import { useEffect, useState, type MouseEvent, type AnchorHTMLAttributes, type R
  *   /blog/<slug>                   → blog post
  *   /triage                        → emergency triage view
  *
- * Pairs with a Vercel SPA rewrite so any unknown path serves index.html
- * and lets this router decide what to render.
+ * Pairs with the explicit rewrites in vercel.json, which serve index.html
+ * for these paths and let this router decide what to render. Adding a route?
+ * Add its rewrite there and its URL to public/sitemap.xml, or it 404s live.
  */
 
 /** Programmatic navigation — components can import and call this directly. */

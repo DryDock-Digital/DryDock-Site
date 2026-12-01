@@ -29,8 +29,22 @@ export const CONTACT_EMAIL = 'hello@drydock.digital'
 export const EMERGENCY_EMAIL = CONTACT_EMAIL
 
 // The in-page anchor every "book" CTA points at — drops the visitor onto
-// the Calendly embed at the bottom of the page. No automatic payments.
+// the Google Calendar booking embed at the bottom of the page. No automatic
+// payments.
 export const BOOK_HREF = '#book'
+
+// Published starting price for 48-hour emergency triage. Shown on the
+// emergency strip and the /triage page.
+export const TRIAGE_FROM_PRICE = '$1,500'
+
+// Founder photo shown in the "Why Drydock" founder line. Drop a square image
+// (at least 160x160) in /public and set the path, e.g. '/aaron.jpg'. While
+// empty, an initials avatar is shown instead.
+export const FOUNDER_PHOTO_URL: string = '/aaron-gopp.jpg'
+
+// Social profiles, linked from the footer.
+export const X_URL = 'https://x.com/DryDockDigital'
+export const REDDIT_URL = 'https://www.reddit.com/user/DryDockDigital/'
 
 // Free public exposure scanner — the top-of-funnel self-serve tool. Lives on
 // its own subdomain so it can be sandboxed (separate Fly app, separate runbook)

@@ -3,12 +3,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
-    {
-      "source": "/((?!assets/|favicon\\.svg|sample-audit-report\\.pdf|robots\\.txt|sitemap\\.xml).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/blog", "destination": "/index.html" },
+    { "source": "/blog/:slug", "destination": "/index.html" },
+    { "source": "/triage", "destination": "/index.html" }
   ],
   "headers": [
     {
@@ -19,6 +18,10 @@
     },
     {
       "source": "/favicon.svg",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    },
+    {
+      "source": "/og-image.png",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
     }
   ]

@@ -1,3 +1,4 @@
+import { TRIAGE_FROM_PRICE } from '../constants'
 import { track } from '../lib/analytics'
 import { navigate } from '../lib/router'
 
@@ -20,7 +21,9 @@ export function Emergency() {
           </svg>
           <span>
             App leaking data or down right now?{' '}
-            <span className="light">We offer 48-hour emergency triage.</span>
+            <span className="light">
+              48-hour emergency triage, from {TRIAGE_FROM_PRICE}.
+            </span>
           </span>
         </div>
         <button

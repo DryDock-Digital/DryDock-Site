@@ -1,11 +1,44 @@
 import { FormEvent, useState } from 'react'
 import { CONTACT_EMAIL, LEAD_FORM_ENDPOINT } from '../constants'
 import { track } from '../lib/analytics'
+import { useServicePath } from '../lib/servicePath'
 import { submitForm } from '../lib/submitForm'
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
+// Copy per service path. Refit asks about an existing AI-built app and sells
+// the audit; Shipyard asks about an idea and leads to a build proposal.
+const COPY = {
+  refit: {
+    title: '2. Or tell us about your app first',
+    selectLabel: 'Built with',
+    selectName: 'stack',
+    options: ['Lovable', 'Bolt', 'v0', 'Cursor', 'Replit', 'Not sure'],
+    aboutLabel: 'What does your app do?',
+    aboutPlaceholder: 'A booking tool for indie yoga studios…',
+    submit: 'Request my audit',
+    subjectTag: 'Refit',
+  },
+  build: {
+    title: '2. Or tell us about your idea first',
+    selectLabel: 'Where are you starting?',
+    selectName: 'stage',
+    options: [
+      'Just an idea',
+      'Sketches or a written spec',
+      'A prototype to rebuild properly',
+      'An internal tool for my team',
+    ],
+    aboutLabel: 'What do you want to build?',
+    aboutPlaceholder: 'A client portal for our 12-person accounting firm…',
+    submit: 'Request a build proposal',
+    subjectTag: 'Shipyard',
+  },
+} as const
+
 export function LeadForm() {
+  const { path } = useServicePath()
+  const copy = COPY[path]
   const [status, setStatus] = useState<Status>('idle')
   const [via, setVia] = useState<'http' | 'mailto' | null>(null)
   const [errMsg, setErrMsg] = useState<string | null>(null)
@@ -25,16 +58,16 @@ export function LeadForm() {
     setStatus('submitting')
     setErrMsg(null)
 
-    const data = Object.fromEntries(new FormData(form).entries())
+    const data = { ...Object.fromEntries(new FormData(form).entries()), path: copy.subjectTag }
     try {
       const result = await submitForm(data, {
         endpoint: LEAD_FORM_ENDPOINT,
-        subject: `Drydock lead: ${name}`,
+        subject: `Drydock lead: ${name} (${copy.subjectTag})`,
       })
       setVia(result.via)
       setStatus('success')
       form.reset()
-      track('lead_form_submitted', { via: result.via })
+      track('lead_form_submitted', { via: result.via, path })
     } catch (err) {
       setErrMsg(err instanceof Error ? err.message : 'Unknown error')
       setStatus('error')
@@ -43,12 +76,13 @@ export function LeadForm() {
 
   return (
     <div className="booking-card reveal">
-      <h3>2. Or tell us about your app first</h3>
+      <h3>{copy.title}</h3>
       <p className="bk-sub">
         Prefer email? We&rsquo;ll reply within one business day at {CONTACT_EMAIL} and set up a
         call from there.
       </p>
-      <form onSubmit={onSubmit} noValidate>
+      {/* key: remount on path switch so the select picks up its new default */}
+      <form key={path} onSubmit={onSubmit} noValidate>
         <div className="field">
           <label htmlFor="lf-name">Your name</label>
           <input id="lf-name" name="name" type="text" placeholder="Alex Rivera" required />
@@ -58,23 +92,16 @@ export function LeadForm() {
           <input id="lf-email" name="email" type="email" placeholder="you@startup.com" required />
         </div>
         <div className="field">
-          <label htmlFor="lf-stack">Built with</label>
-          <select id="lf-stack" name="stack" defaultValue="Lovable">
-            <option>Lovable</option>
-            <option>Bolt</option>
-            <option>v0</option>
-            <option>Cursor</option>
-            <option>Replit</option>
-            <option>Not sure</option>
+          <label htmlFor="lf-stack">{copy.selectLabel}</label>
+          <select id="lf-stack" name={copy.selectName} defaultValue={copy.options[0]}>
+            {copy.options.map((o) => (
+              <option key={o}>{o}</option>
+            ))}
           </select>
         </div>
         <div className="field">
-          <label htmlFor="lf-about">What does your app do?</label>
-          <textarea
-            id="lf-about"
-            name="description"
-            placeholder="A booking tool for indie yoga studios…"
-          />
+          <label htmlFor="lf-about">{copy.aboutLabel}</label>
+          <textarea id="lf-about" name="description" placeholder={copy.aboutPlaceholder} />
         </div>
         <button
           type="submit"
@@ -88,7 +115,7 @@ export function LeadForm() {
               ? 'Request received ✓'
               : isPlaceholder
                 ? `Email ${CONTACT_EMAIL}`
-                : 'Request my audit'}
+                : copy.submit}
         </button>
         <div className={`form-ok ${status === 'success' ? 'show' : ''}`}>
           {via === 'mailto'

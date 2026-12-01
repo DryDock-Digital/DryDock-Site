@@ -1,22 +1,13 @@
 import { BOOK_HREF } from '../constants'
 import { track } from '../lib/analytics'
 import { useServicePath } from '../lib/servicePath'
-import { CalendlyEmbed } from './CalendlyEmbed'
+import { BookingEmbed } from './BookingEmbed'
 import { LeadForm } from './LeadForm'
 import { WaterlineWave } from './WaterlineWave'
 
-// Head copy per service path — the booking section itself (Calendly + lead
-// form) is shared, since every path starts with the same free 20-min call.
-// `general` covers the state before the visitor has picked a path.
+// Head copy per service path — the booking section itself (Google Calendar
+// embed + lead form) is shared, since every path starts with the same free 20-min call.
 const COPY = {
-  general: {
-    eyebrow: 'Start with a free 20-minute call',
-    line1: 'A senior crew.',
-    line2: 'Software that ships.',
-    lead: 'Whether you have an app that needs finishing or an idea that needs building, start with a free 20-minute call. Nothing is charged through the site.',
-    micro: 'No judgment. No hourly meter. No surprise charges. Just answers.',
-    cta: 'Book a free intro call',
-  },
   refit: {
     eyebrow: 'Find out exactly where your app stands',
     line1: 'A senior engineer.',
@@ -37,7 +28,7 @@ const COPY = {
 
 export function FinalCTA() {
   const { path } = useServicePath()
-  const copy = COPY[path ?? 'general']
+  const copy = COPY[path]
 
   return (
     <section className="section final" id="book">
@@ -64,8 +55,8 @@ export function FinalCTA() {
         </div>
 
         <div className="booking">
-          {/* Real Calendly embed — themed to Linen. Swap CALENDLY_URL in constants. */}
-          <CalendlyEmbed />
+          {/* Google Calendar appointment booking. Swap BOOKING_URL in constants. */}
+          <BookingEmbed />
           <LeadForm />
         </div>
       </div>

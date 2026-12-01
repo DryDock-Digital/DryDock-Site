@@ -10,12 +10,9 @@ left half is hero copy, and the right half is a rail of two stacked, toggleable 
 cards (`src/components/PathTabs.tsx`; state in `src/lib/servicePath.tsx`). The rail
 renders inside each hero.
 
-The landing page has **three states**, driven by `servicePath` (`null | 'refit' | 'build'`):
+The landing page has **two states**, driven by `servicePath` (`'refit' | 'build'`):
 
-- **No path chosen yet** (`null`, the first-visit default) — `GeneralHero` stands alone
-  ("Secure, user-ready custom software"), with neither card selected and no path sections
-  mounted. The header nav is just the blog, and `FinalCTA` shows its `general` copy.
-- **Refit** (Path 01) — the original scope: audit, security, and the last 20% of an
+- **Refit** (Path 01, the default first view) — audit, security, and the last 20% of an
   existing AI-built app. `Hero` (the scan-panel hero), then `Problem`, `Emergency`,
   `WhatWeDo`, `SampleReport`, `WhyDrydock`, `SocialProof`, `Pricing`, `HowItWorks`, `FAQ`.
 - **Shipyard** (Path 02) — ground-up builds from an idea. Sections live in
@@ -23,14 +20,13 @@ The landing page has **three states**, driven by `servicePath` (`null | 'refit' 
   `BuildScope`, `BuildProcess`, `BuildPricing`, `BuildFAQ`. (The dir is named
   `shipyard/`, not `build/`, because the root `.gitignore` ignores any `build/` dir.)
 
-A path is pre-selected (skipping the general hero) when the visitor deep-links into a
-path-specific section (`#report`, `#build-scope`, …) or already chose one this session,
-so existing shared links still land where they always did.
+Shipyard is selected when the visitor deep-links into a Shipyard-only section
+(`#build-scope`, …) or already chose it this session; otherwise the page opens on Refit.
 
-The header, booking section (`FinalCTA` adapts its copy per state), and footer are shared
-by all three states. The header nav anchors follow the selected path. Shared section ids
-(`#pricing`, `#how`, `#faq`, `#book`) exist on both panels; ids unique to one panel
-(`#report`, `#build-scope`, …) pick that path on deep links.
+The header, booking section (`FinalCTA`, `BookingEmbed` and `LeadForm` adapt their copy per
+path), and footer are shared by both states. The header nav anchors follow the selected path.
+Shared section ids (`#pricing`, `#how`, `#faq`, `#book`) exist on both panels; ids unique to
+one panel (`#report`, `#build-scope`, …) pick that path on deep links.
 
 Stack: **Vite + React + TypeScript + Tailwind CSS**. Deploys to **Vercel** as a static site.
 
@@ -54,8 +50,8 @@ Other scripts:
 ## The booking flow (no automatic payments)
 
 The site does not charge for anything. Every "book" CTA drops the visitor onto the inline
-**Calendly** embed (`#book`). After the free 20-min intro call, you decide together whether the
-audit is a fit — if so, you send a $750 invoice manually. This is reflected in copy across the
+**Google Calendar appointment-scheduling** embed (`#book`). After the free 20-min intro call, you
+decide together whether the audit is a fit — if so, you send a $750 invoice manually. This is reflected in copy across the
 hero, header, sample-report footer, pricing, How-it-works, FAQ, and final CTA.
 
 ## Wire up the integrations
@@ -64,20 +60,23 @@ All endpoints live in [`src/constants.ts`](src/constants.ts):
 
 | Constant                | What it does                                                                          | Currently                              |
 | ----------------------- | ------------------------------------------------------------------------------------- | -------------------------------------- |
-| `CALENDLY_URL`          | The inline Calendly embed in the booking section                                      | `calendly.com/hello-drydock/30min`     |
+| `BOOKING_URL`           | Google Calendar appointment schedule embedded in the booking section                  | Google Calendar schedule link          |
 | `LEAD_FORM_ENDPOINT`    | POST target for the lead form                                                         | Formspree `xbdeyrzk`                   |
 | `TRIAGE_FORM_ENDPOINT`  | POST target for the emergency triage form                                             | Formspree `xjgdrbaa`                   |
 | `SAMPLE_REPORT_URL`     | Sample audit report PDF (link in hero/footer)                                         | Drop the file in `public/`             |
 | `CONTACT_EMAIL`         | Single email all comms route to                                                       | `hello@drydock.digital`                |
 | `EMERGENCY_EMAIL`       | Alias of `CONTACT_EMAIL` — kept separate so you can split the inbox later             | same as `CONTACT_EMAIL`                |
-| `BOOK_HREF`             | In-page anchor every "book" CTA uses (drops the visitor on the Calendly embed)        | `#book`                                |
+| `BOOK_HREF`             | In-page anchor every "book" CTA uses (drops the visitor on the booking embed)         | `#book`                                |
+| `TRIAGE_FROM_PRICE`     | Published starting price for emergency triage (strip + `/triage`)                     | `$1,500`                               |
+| `X_URL` / `REDDIT_URL`  | Social profiles linked from the footer                                                | `@DryDockDigital` / `u/DryDockDigital` |
+| `FOUNDER_PHOTO_URL`     | Founder photo in the Why Drydock section (initials avatar while empty)                | `/aaron-gopp.jpg`                      |
 
-### Calendly
+### Booking (Google Calendar)
 
-The booking section uses Calendly's official inline-embed widget (no npm dep — loaded from
-their CDN). It picks up `CALENDLY_URL` and renders an iframe themed to the Linen palette
-(`primary_color=BC6038`, `text_color=2C241B`, `background_color=FCF8F1`). While `CALENDLY_URL`
-contains the `YOUR-CALENDLY-HANDLE` placeholder, an inline note is shown instead of the embed.
+The booking section embeds a Google Calendar appointment schedule as a plain iframe (no script,
+no npm dep). Paste the schedule's full link into `BOOKING_URL`. While it still contains a
+`YOUR-` placeholder, an inline note is shown instead of the embed. The section's copy switches
+between the Refit intro call and the Shipyard discovery call with the selected path.
 
 ### Forms (mailto fallback by default)
 
@@ -105,7 +104,7 @@ This is a plain Vite SPA — Vercel detects it automatically.
 4. No env vars required for v1 (integration endpoints are public constants).
 5. Add `drydock.digital` as the production domain.
 
-A `vercel.json` is included with sensible long-cache headers for static assets.
+A `vercel.json` is included with long-cache headers for static assets and the SPA rewrites for `/blog`, `/blog/:slug`, and `/triage`. A new client-side route needs its own rewrite there (and an entry in `public/sitemap.xml`), or it 404s in production.
 
 ---
 
@@ -120,7 +119,7 @@ A `vercel.json` is included with sensible long-cache headers for static assets.
 │   ├── main.tsx             # Entry point
 │   ├── App.tsx              # Section order lives here
 │   ├── index.css            # Tailwind + .btn-primary / .card / .eyebrow / .waterline
-│   ├── constants.ts         # Stripe / Calendly / form endpoint / emails
+│   ├── constants.ts         # Booking URL / form endpoints / emails / prices / socials
 │   ├── lib/
 │   │   └── submitForm.ts    # POST to endpoint OR mailto fallback to CONTACT_EMAIL
 │   ├── hooks/
@@ -139,8 +138,8 @@ A `vercel.json` is included with sensible long-cache headers for static assets.
 │       ├── Pricing.tsx
 │       ├── HowItWorks.tsx
 │       ├── FAQ.tsx
-│       ├── FinalCTA.tsx     # Headline + Calendly embed + lead form
-│       ├── CalendlyEmbed.tsx   # Inline Calendly widget themed to Linen
+│       ├── FinalCTA.tsx     # Headline + booking embed + lead form
+│       ├── BookingEmbed.tsx # Google Calendar appointment-schedule iframe
 │       ├── LeadForm.tsx
 │       ├── Triage.tsx       # Dedicated /#triage view
 │       └── Footer.tsx

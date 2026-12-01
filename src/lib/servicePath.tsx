@@ -14,10 +14,10 @@ import { track } from './analytics'
  *   refit — audit / security / the last 20% of an existing (AI-built) app
  *   build — ground-up "Shipyard" builds from an idea
  *
- * `null` is a real third state: the visitor hasn't chosen yet, so the
- * parent-brand GeneralHero shows and no path panel is mounted. Choosing in
- * the PathTabs rail swaps in that path's own hero, its section stack (see
- * App.tsx), and its header nav anchors.
+ * Refit is the default first view: it's the offer most visitors arrive for
+ * (an AI-built app that needs finishing). Choosing Shipyard in the PathTabs
+ * rail swaps in that path's own hero, its section stack (see App.tsx), and
+ * its header nav anchors.
  */
 export type ServicePath = 'refit' | 'build'
 
@@ -30,12 +30,11 @@ const REFIT_ONLY_IDS = new Set(['problem', 'what-we-do', 'report', 'why', 'proof
 const BUILD_ONLY_IDS = new Set(['build-problem', 'build-scope'])
 
 /**
- * null unless the visitor already has a path: a deep link into a
- * path-specific section, or an earlier choice this session. A first-time
- * visitor lands on the general hero.
+ * A deep link into a path-specific section wins, then an earlier choice
+ * this session. A first-time visitor lands on Refit.
  */
-function initialPath(): ServicePath | null {
-  if (typeof window === 'undefined') return null
+function initialPath(): ServicePath {
+  if (typeof window === 'undefined') return 'refit'
   const hash = window.location.hash.slice(1)
   if (BUILD_ONLY_IDS.has(hash) || hash === 'build') return 'build'
   if (REFIT_ONLY_IDS.has(hash) || hash === 'refit') return 'refit'
@@ -43,9 +42,9 @@ function initialPath(): ServicePath | null {
     const stored = window.sessionStorage.getItem(STORAGE_KEY)
     if (stored === 'build' || stored === 'refit') return stored
   } catch {
-    /* storage blocked — fall through to the general hero */
+    /* storage blocked — fall through to the default */
   }
-  return null
+  return 'refit'
 }
 
 type SelectOptions = {
@@ -56,8 +55,8 @@ type SelectOptions = {
 }
 
 type ServicePathContextValue = {
-  /** null until the visitor picks a path — see initialPath(). */
-  path: ServicePath | null
+  /** Refit unless the visitor picked Shipyard — see initialPath(). */
+  path: ServicePath
   select: (next: ServicePath, opts?: SelectOptions) => void
 }
 
@@ -73,7 +72,7 @@ function jumpTo(id: string) {
 }
 
 export function ServicePathProvider({ children }: { children: ReactNode }) {
-  const [path, setPath] = useState<ServicePath | null>(initialPath)
+  const [path, setPath] = useState<ServicePath>(initialPath)
 
   // Cross-panel anchor jumps have to wait until the target panel has
   // actually mounted, so they're carried out in the effect below (which
